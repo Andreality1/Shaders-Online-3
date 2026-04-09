@@ -1,0 +1,1702 @@
+<!doctype html>
+<html class="no-js" lang="en">
+	<meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <head>
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+        
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" 
+        onload="renderMathInElement(document.body);"></script>
+        <link rel="stylesheet" href="style.css">
+        
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+        <style>
+            
+                pre[class*="language-"], 
+                code[class*="language-"] {
+                    background: #000000 !important; /* Pure Black */
+                    color: #ffffff !important;      /* Ensure base text is white */
+                }
+        </style>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-hlsl.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+        
+
+
+
+
+        
+    </head>
+<body style="background-color: #000000 ">
+<div class="article">
+
+<h1>
+<a>
+		<strong>SHADERS</strong>
+	</a>
+</h1>
+
+<h1>
+<a>
+		<strong>SHADERS</strong>
+</a>
+</h1>	
+    
+
+<div class="articleRight">
+    
+<div  class="articleRightInner">
+
+<img width="400"  src="Img/SHADERS.png" class="center">
+<br>  
+<a target = "_blank" href="https://www.youtube.com/channel/UC-4AaN4M3Sq1lY6NVZnfaEw">Youtube/Andreality</a>
+</div>
+</div>
+<p>
+    
+<strong>SHADERS</strong>
+
+<br>
+
+
+</p>
+
+
+<div class="contentsPanel">
+<div class="contentsHeader">Index Webpages Redirect</div>
+<ul>
+
+
+<li><span>&.</span><a href="https://andreality1.github.io/Mathematics-Code_INDEX/"> Index</a></li>
+<li><span>0.</span><a href="https://andreality1.github.io/Mathematics-Code-EulersIdentiy/"> EulersIdentity</a></li>
+<li><span>1.</span><a href="https://andreality1.github.io/Mathematics-Code-Derivatives/"> Derivatives</a></li>
+<li><span>2.</span><a href="https://andreality1.github.io/Mathematics-Code-Shaders/"> Shaders</a></li>
+            
+
+</ul>
+</div>
+
+<!-- 
+    
+ _______           _______  ______   _______  _______  _______ 
+(  ____ \|\     /|(  ___  )(  __  \ (  ____ \(  ____ )(  ____ \
+| (    \/| )   ( || (   ) || (  \  )| (    \/| (    )|| (    \/
+| (_____ | (___) || (___) || |   ) || (__    | (____)|| (_____ 
+(_____  )|  ___  ||  ___  || |   | ||  __)   |     __)(_____  )
+      ) || (   ) || (   ) || |   ) || (      | (\ (         ) |
+/\____) || )   ( || )   ( || (__/  )| (____/\| ) \ \__/\____) |
+\_______)|/     \||/     \|(______/ (_______/|/   \__/\_______)
+ _______  _______  _______  _______          _________ _______  _______ 
+(  ____ \(  ____ )(  ___  )(  ____ )|\     /|\__   __/(  ____ \(  ____ \
+| (    \/| (    )|| (   ) || (    )|| )   ( |   ) (   | (    \/| (    \/
+| |      | (____)|| (___) || (____)|| (___) |   | |   | |      | (_____ 
+| | ____ |     __)|  ___  ||  _____)|  ___  |   | |   | |      (_____  )
+| | \_  )| (\ (   | (   ) || (      | (   ) |   | |   | |            ) |
+| (___) || ) \ \__| )   ( || )      | )   ( |___) (___| (____/\/\____) |
+(_______)|/   \__/|/     \||/       |/     \|\_______/(_______/\_______)
+                                                                         
+-->
+
+<!--                                                                                 
+▄▄▄▄▄    ▄▄▄▄▄                                                                
+█▀▀▀▀██▄  ██▀▀▀██                                                              
+     ▄██  ██    ██                                                             
+  █████   ██    ██                                                             
+     ▀██  ██    ██                                                             
+█▄▄▄▄██▀  ██▄▄▄██                                                              
+ ▀▀▀▀▀    ▀▀▀▀▀                                                                
+                                                                               
+   ▄▄▄▄   ▄▄▄▄▄▄       ▄▄     ▄▄▄▄▄▄    ▄▄    ▄▄   ▄▄▄▄▄▄      ▄▄▄▄     ▄▄▄▄   
+ ██▀▀▀▀█  ██▀▀▀▀██    ████    ██▀▀▀▀█▄  ██    ██   ▀▀██▀▀    ██▀▀▀▀█  ▄█▀▀▀▀█  
+██        ██    ██    ████    ██    ██  ██    ██     ██     ██▀       ██▄      
+██  ▄▄▄▄  ███████    ██  ██   ██████▀   ████████     ██     ██         ▀████▄  
+██  ▀▀██  ██  ▀██▄   ██████   ██        ██    ██     ██     ██▄            ▀██ 
+ ██▄▄▄██  ██    ██  ▄██  ██▄  ██        ██    ██   ▄▄██▄▄    ██▄▄▄▄█  █▄▄▄▄▄█▀ 
+   ▀▀▀▀   ▀▀    ▀▀▀ ▀▀    ▀▀  ▀▀        ▀▀    ▀▀   ▀▀▀▀▀▀      ▀▀▀▀    ▀▀▀▀▀   
+-->
+
+
+<h2 style="font-size: 50px;" ><strong>SHADERS</strong></h2>
+
+
+<!--                                         
+▄▄▄▄   ▄▄    ▄▄  ▄▄▄▄▄▄    ▄▄▄▄▄▄▄▄ 
+██▀▀▀▀█  ██    ██  ██▀▀▀▀██  ██▀▀▀▀▀▀ 
+██▀       ██    ██  ██    ██  ██       
+██        ██    ██  ███████   ███████  
+██▄       ██    ██  ██    ██  ██       
+██▄▄▄▄█  ▀██▄▄██▀  ██▄▄▄▄██  ██▄▄▄▄▄▄ 
+  ▀▀▀▀     ▀▀▀▀    ▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀ 
+-->
+
+
+
+<hr>
+<hr>
+
+<h1 style="font-size: 40px;" id =""><b> CONSOLE CODE </b></h1>
+
+
+<img src="Img/ConsoleErrorShaderFrame.gif"  style="display: block; margin: 0 auto; width: 50%;">
+
+
+<div style = "font-size: 21px">
+        <!-- style="width: 100%; height: 100px; font-family: monospace; border: none; background: #000000;"> -->
+
+<textarea readonly 
+
+        style="width: 100%; 
+        field-sizing: content; 
+        min-height: 1000px; 
+        font-family: monospace; 
+        border: none; 
+        background: #000000; 
+        resize: none;">
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Shader Console System | GPU Pipeline</title>
+            <style>
+                body {
+                    background-color: #050505;
+                    color: #c9d1d9;
+                    font-family: 'Cascadia Code', 'Consolas', monospace;
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    height: 100vh;
+                    overflow: hidden;
+                }
+        
+                /* Shader Display Area */
+                #canvas-container {
+                    margin-top: 20px;
+                    border: 2px solid #30363d;
+                    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+                    background: #000;
+                }
+        
+                canvas {
+                    display: block;
+                    width: 720px;
+                    height: 360px;
+                }
+        
+                /* Console Area */
+                #terminal-wrapper {
+                    width: 720px;
+                    flex-grow: 1;
+                    margin: 20px 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+        
+                #terminal {
+                    flex-grow: 1;
+                    background: #010409;
+                    padding: 15px;
+                    border: 1px solid #30363d;
+                    border-radius: 6px;
+                    overflow-y: auto;
+                    font-size: 0.85rem;
+                    line-height: 1.4;
+                }
+        
+                .log-entry { display: flex; margin-bottom: 2px; border-left: 3px solid transparent; padding-left: 8px; }
+                .time { color: #484f58; margin-right: 10px; min-width: 60px; }
+                
+                /* Log Levels */
+                .update { color: #7ee787; font-weight: bold; }
+                .info, .log { color: #58a6ff; }
+                .warn { color: #e3b341; border-left-color: #e3b341; }
+                .error { color: #ff7b72; font-weight: bold; border-left-color: #ff7b72; }
+        
+                ::-webkit-scrollbar { width: 6px; }
+                ::-webkit-scrollbar-thumb { background: #333; }
+            </style>
+        </head>
+        <body>
+        
+            <div id="canvas-container">
+                <canvas id="shaderCanvas" width="720" height="360"></canvas>
+            </div>
+        
+            <div id="terminal-wrapper">
+                <div id="terminal"></div>
+            </div>
+        
+            <script id="vertexShader" type="x-shader/x-vertex">
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            </script>
+        
+            <script id="fragmentShader" type="x-shader/x-fragment">
+                precision mediump float;
+                uniform float u_time;
+                uniform vec2 u_resolution;
+        
+                void main() {
+                    // FIXED: Added missing semicolon
+                    vec2 u = gl_FragCoordxy / u_reolution.xy; 
+                    vec3 color = 0.5 + 0.5 * cos(u_tie + uv.xyx + vec3(0, 2, 4));
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            </script>
+        
+            <script>
+                const terminal = document.getElementById('terminal');
+                const registry = new Map();
+        
+                // --- CONSOLE INTERCEPTOR SYSTEM ---
+                
+                const nativeConsole = {
+                    log: console.log,
+                    warn: console.warn,
+                    error: console.error,
+                    info: console.info
+                };
+        
+                function renderToUI(key, message, level = 'log') {
+                    // Split multiline strings so every error/stack line gets its own row
+                    const lines = String(message).split('\n');
+        
+                    lines.forEach(line => {
+                        if (line.trim() === "") return;
+        
+                        if (key && registry.has(key)) {
+                            const element = registry.get(key);
+                            element.className = `log-entry ${level}`;
+                            element.querySelector('.content').textContent = line;
+                        } else {
+                            const entry = document.createElement('div');
+                            entry.className = `log-entry ${level}`;
+                            entry.innerHTML = `
+                                <span class="time">[${performance.now().toFixed(0)}ms]</span>
+                                <span class="content">${line}</span>
+                            `;
+                            terminal.appendChild(entry);
+                            if (key) registry.set(key, entry);
+                        }
+                    });
+                    terminal.scrollTop = terminal.scrollHeight;
+                }
+        
+                // Global Overrides
+                ['log', 'warn', 'error', 'info'].forEach(method => {
+                    console[method] = function(...args) {
+                        nativeConsole[method].apply(console, args); 
+                        const fullMessage = args.map(arg => 
+                            typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                        ).join(' ');
+                        renderToUI(null, fullMessage, method); 
+                    };
+                });
+        
+                console.update = (id, msg, lvl = 'update') => renderToUI(id, msg, lvl);
+        
+                window.addEventListener('error', (event) => {
+                    console.error(`JS Exception: ${event.message}\nLine: ${event.lineno}`);
+                });
+        
+                // --- WEBGL SHADER ENGINE ---
+                const canvas = document.getElementById('shaderCanvas');
+                const gl = canvas.getContext('webgl');
+        
+                function createShader(gl, type, source) {
+                    const shader = gl.createShader(type);
+                    gl.shaderSource(shader, source);
+                    gl.compileShader(shader);
+                    
+                    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                        const typeName = type === gl.VERTEX_SHADER ? 'Vertex' : 'Fragment';
+                        console.error(`GLSL Error (${typeName}):\n${gl.getShaderInfoLog(shader)}`);
+                        gl.deleteShader(shader);
+                        return null;
+                    }
+                    return shader;
+                }
+        
+                console.log("Initializing GPU Subsystem...");
+        
+                const vsSource = document.getElementById('vertexShader').text;
+                const fsSource = document.getElementById('fragmentShader').text;
+                
+                const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+                const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        
+                if (vertexShader && fragmentShader) {
+                    const program = gl.createProgram();
+                    gl.attachShader(program, vertexShader);
+                    gl.attachShader(program, fragmentShader);
+                    gl.linkProgram(program);
+                    
+                    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                        console.error('Linker Error:\n' + gl.getProgramInfoLog(program));
+                    } else {
+                        gl.useProgram(program);
+        
+                        const positionBuffer = gl.createBuffer();
+                        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        
+                        const positionLocation = gl.getAttribLocation(program, "position");
+                        gl.enableVertexAttribArray(positionLocation);
+                        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+        
+                        const timeLocation = gl.getUniformLocation(program, "u_time");
+                        const resLocation = gl.getUniformLocation(program, "u_resolution");
+        
+                        let frameCount = 0;
+                        console.log("GPU Pipeline: Ready");
+        
+                        function render(time) {
+                            frameCount++;
+                            const seconds = time * 0.001;
+        
+                            gl.uniform1f(timeLocation, seconds);
+                            gl.uniform2f(resLocation, canvas.width, canvas.height);
+                            gl.drawArrays(gl.TRIANGLES, 0, 6);
+        
+                            console.update('gpu-status', `Status: ACTIVE | Res: ${canvas.width}x${canvas.height}`);
+                            console.update('frame-counter', `Frames: ${frameCount} | Time: ${seconds.toFixed(2)}s`);
+                            
+                            requestAnimationFrame(render);
+                        }
+                        requestAnimationFrame(render);
+                    }
+                } else {
+                    console.warn("Execution halted: Compile errors detected.");
+                }
+            </script>
+        </body>
+        </html>
+
+
+</textarea>
+<!-- 
+<pre><code id="display-area"></code></pre>
+
+<script type="text/plain" id="raw-code">
+   -->
+
+    
+</script>
+
+<!-- 
+<script>
+  const code = document.getElementById('raw-code').innerHTML;
+  document.getElementById('display-area').textContent = code;
+</script> -->
+
+<!-- <pre><code class="language-hlsl"> -->
+<pre><code class="language-markup">
+
+
+</code></pre>
+
+</div>
+
+
+
+
+
+<!--                                                                                           
+  ▄▄▄▄       ▄▄▄▄      ▄▄     ▄▄           ▄▄     ▄▄▄▄▄▄▄▄   ▄▄▄▄▄▄     ▄▄▄▄    ▄▄▄   ▄▄ 
+▄█▀▀▀▀█    ██▀▀▀▀█    ████    ██          ████    ▀▀▀██▀▀▀   ▀▀██▀▀    ██▀▀██   ███   ██ 
+██▄       ██▀         ████    ██          ████       ██        ██     ██    ██  ██▀█  ██ 
+ ▀████▄   ██         ██  ██   ██         ██  ██      ██        ██     ██    ██  ██ ██ ██ 
+     ▀██  ██▄        ██████   ██         ██████      ██        ██     ██    ██  ██  █▄██ 
+█▄▄▄▄▄█▀   ██▄▄▄▄█  ▄██  ██▄  ██▄▄▄▄▄▄  ▄██  ██▄     ██      ▄▄██▄▄    ██▄▄██   ██   ███ 
+ ▀▀▀▀▀       ▀▀▀▀   ▀▀    ▀▀  ▀▀▀▀▀▀▀▀  ▀▀    ▀▀     ▀▀      ▀▀▀▀▀▀     ▀▀▀▀    ▀▀   ▀▀▀ 
+-->
+                                                                                         
+
+<hr>
+<hr>
+<h1 style="font-size: 40px;"id ="Axis Lines"><b>  SDUBERPRIM </b></h1>
+
+
+<img src="Img/sdUBERPRIM.gif"  style="display: block; margin: 0 auto; width: 50%;">
+
+
+ 
+<div style = "font-size: 21px">
+        <!-- style="width: 100%; height: 100px; font-family: monospace; border: none; background: #000000;"> -->
+
+<textarea readonly 
+
+        style="width: 100%; 
+        field-sizing: content; 
+        min-height: 1000px; 
+        font-family: monospace; 
+        border: none; 
+        background: #000000; 
+        resize: none;">
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Shader Console System | GPU Pipeline</title>
+            <style>
+                body {
+                    background-color: #050505;
+                    color: #c9d1d9;
+                    font-family: 'Cascadia Code', 'Consolas', monospace;
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    height: 100vh;
+                    overflow: hidden;
+                }
+        
+                /* Shader Display Area */
+                #canvas-container {
+                    margin-top: 20px;
+                    border: 2px solid #30363d;
+                    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+                    background: #000;
+                }
+        
+                canvas {
+                    display: block;
+                    width: 720px;
+                    height: 360px;
+                }
+        
+                /* Console Area */
+                #terminal-wrapper {
+                    width: 720px;
+                    flex-grow: 1;
+                    margin: 20px 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+        
+                #terminal {
+                    flex-grow: 1;
+                    background: #010409;
+                    padding: 15px;
+                    border: 1px solid #30363d;
+                    border-radius: 6px;
+                    overflow-y: auto;
+                    font-size: 0.85rem;
+                    line-height: 1.4;
+                }
+        
+                .log-entry { display: flex; margin-bottom: 2px; border-left: 3px solid transparent; padding-left: 8px; }
+                .time { color: #484f58; margin-right: 10px; min-width: 60px; }
+                
+                /* Log Levels */
+                .update { color: #7ee787; font-weight: bold; }
+                .info, .log { color: #58a6ff; }
+                .warn { color: #e3b341; border-left-color: #e3b341; }
+                .error { color: #ff7b72; font-weight: bold; border-left-color: #ff7b72; }
+        
+                ::-webkit-scrollbar { width: 6px; }
+                ::-webkit-scrollbar-thumb { background: #333; }
+            </style>
+        </head>
+        <body>
+        
+            <div id="canvas-container">
+                <canvas id="shaderCanvas" width="720" height="360"></canvas>
+            </div>
+        
+            <div id="terminal-wrapper">
+                <div id="terminal"></div>
+            </div>
+        
+            <script id="vertexShader" type="x-shader/x-vertex">
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            </script>
+        
+            <script id="fragmentShader" type="x-shader/x-fragment">
+                precision mediump float;
+                uniform float iTime;
+                uniform vec2 iResolution;
+        
+                // Created by David Crooks
+                // License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
+                
+                // An exercise in platonic geometry with signed distance funcions.
+                // https://en.wikipedia.org/wiki/Platonic_solid
+                // SDF
+                // https://iquilezles.org/articles/distfunctions
+                // http://www.alanzucconi.com/2016/07/01/signed-distance-functions/
+                
+                #define TWO_PI 6.283185
+                #define PI 3.14159265359
+                //Golden mean and inverse -  for the icosohedron and dodecadron
+                #define PHI 1.6180339887
+                #define INV_PHI 0.6180339887
+                
+                struct Ray {
+                   vec3 origin;
+                   vec3 direction;
+                };
+                
+                struct LightColor {
+                    vec3 diffuse;
+                    vec3 specular;
+                };
+                    
+                    
+                struct Material {
+                    LightColor  color;
+                    float shininess;
+                    float mirror;
+                    float refractiveIndex;
+                    float opacity;  
+                };
+                    
+                    
+                struct MapValue {
+                    float 	  signedDistance;
+                    Material  material;
+                };
+                
+                struct Trace {
+                    float    dist;
+                    vec3     p;
+                    vec3 normal;
+                    Ray 	 ray;
+                    Ray reflection;
+                    Material material;
+                    bool hit;
+                };
+                    
+                
+                struct PointLight {
+                    vec3 position;
+                    LightColor color;
+                };
+                    
+                struct DirectionalLight {
+                    vec3 direction;
+                    LightColor color;
+                };
+                    
+                PointLight  light1,light2;
+                
+                
+                Material blackMat,whiteMat,blueMat,yellowMat;
+                
+                vec3 rayPoint(Ray r,float t) {
+                     return r.origin +  t*r.direction;
+                }
+                
+                MapValue intersectObjects( MapValue d1, MapValue d2 )
+                {
+                    if (d1.signedDistance>d2.signedDistance){
+                        return    d1 ;
+                    }
+                    else {
+                        d2.material = d1.material;
+                        return d2;
+                    }
+                }
+                
+                MapValue addObjects(MapValue d1, MapValue d2 )
+                {
+                    if (d1.signedDistance<d2.signedDistance) {
+                        return    d1 ;
+                    }
+                    else {
+                        return d2;
+                    }
+                }
+                
+                
+                MapValue subtractObjects( MapValue A, MapValue B )
+                {
+                    //A-B
+                    if (-B.signedDistance>A.signedDistance){
+                        B.signedDistance *= -1.0;
+                        B.material = A.material;
+                        return    B ;
+                    }
+                    else {
+                       
+                        return A;
+                    }
+                }
+                
+                
+                mat3 rotationMatrix(vec3 axis, float angle)
+                {
+                    //http://www.neilmendoza.com/glsl-rotation-about-an-arbitrary-axis/
+                    axis = normalize(axis);
+                    float s = sin(angle);
+                    float c = cos(angle);
+                    float oc = 1.0 - c;
+                    
+                    return mat3(oc * axis.x * axis.x + c,           oc * axis.x * axis.y - axis.z * s,  oc * axis.z * axis.x + axis.y * s, 
+                                oc * axis.x * axis.y + axis.z * s,  oc * axis.y * axis.y + c,           oc * axis.y * axis.z - axis.x * s,  
+                                oc * axis.z * axis.x - axis.y * s,  oc * axis.y * axis.z + axis.x * s,  oc * axis.z * axis.z + c);
+                }
+                
+                float  plane(vec3 p, vec3 origin, vec3 normal){ 
+                   return dot(p - origin,normal);   
+                }
+                
+                float  doubleplane(vec3 p, vec3 origin, vec3 normal){ 
+                   return max(dot(p - origin,normal),dot(-p - origin,normal));   
+                }
+                
+                MapValue plane(vec3 p, vec3 origin, vec3 normal , Material m ){
+                 
+                  MapValue mv;
+                  mv.material = m;
+                   
+                  mv.signedDistance = plane(p,origin,normal);
+                  return mv;
+                }
+                
+                MapValue sphere(vec3 p, float radius, Material m) {
+                  MapValue mv;
+                  mv.material = m;
+                  mv.signedDistance =length(p) - radius;
+                  return mv;
+                }
+                
+                MapValue xzPlane( vec3 p ,float y, Material m)
+                {
+                  MapValue mv;
+                  mv.material = m;
+                  mv.signedDistance = p.y - y;
+                  return mv;
+                }
+                
+                //////////////////////////////////////////////////////////
+                //---------------Platonic solids -----------------------//
+                //////////////////////////////////////////////////////////
+                
+                //cube by iq
+                MapValue cube( vec3 p, float d , Material m)
+                {
+                  MapValue mv;
+                  mv.material = m;
+                 
+                  mv.signedDistance = length(max(abs(p) -d,0.0));
+                  return mv; 
+                }
+                
+                
+                
+                MapValue tetrahedron(vec3 p, float d, Material m) {
+                    
+                  MapValue mv;
+                  mv.material = m;
+                 
+                  float dn =1.0/sqrt(3.0);
+                  
+                   //The tetrahedran is the intersection of four planes:
+                    float sd1 = plane(p,vec3(d,d,d) ,vec3(-dn,dn,dn)) ; 
+                    float sd2 = plane(p,vec3(d,-d,-d) ,vec3(dn,-dn,dn)) ;
+                     float sd3 = plane(p,vec3(-d,d,-d) ,vec3(dn,dn,-dn)) ;
+                     float sd4 = plane(p,vec3(-d,-d,d) ,vec3(-dn,-dn,-dn)) ;
+                  
+                    //max intersects shapes
+                    mv.signedDistance = max(max(sd1,sd2),max(sd3,sd4));
+                  return mv; 
+                }
+                
+                
+                MapValue octahedron(vec3 p,  float d, Material m) {
+                 
+                  //The octahedron is the intersection of two dual tetrahedra.  
+                  MapValue mv = tetrahedron(p,d,m);
+                  MapValue mv2 = tetrahedron(-p,d,m);
+                  
+                  mv = intersectObjects(mv,mv2);
+                    
+                  return mv; 
+                }   
+                
+                MapValue alternativeOctahedron(vec3 p,  float d, Material m) {
+                   //Alternative construction of octahedran.
+                   //The same as for a terahedron, except intersecting double planes (the volume between two paralell planes). 
+                    
+                    MapValue mv;
+                    mv.material = m;
+                 
+                    float dn =1.0/sqrt(3.0);
+                    float sd1 = doubleplane(p,vec3(d,d,d) ,vec3(-dn,dn,dn)) ; 
+                    float sd2 = doubleplane(p,vec3(d,-d,-d) ,vec3(dn,-dn,dn)) ;
+                     float sd3 = doubleplane(p,vec3(-d,d,-d) ,vec3(dn,dn,-dn)) ;
+                     float sd4 = doubleplane(p,vec3(-d,-d,d) ,vec3(-dn,-dn,-dn)) ;
+                    
+                    mv.signedDistance = max(max(sd1,sd2),max(sd3,sd4));
+                  return mv; 
+                }   
+                
+                
+                
+                MapValue dodecahedron(vec3 p,  float d, Material m) {
+                  
+                    MapValue mv;
+                    mv.material = m;
+                
+                    //Some vertices of the icosahedron.
+                    //The other vertices are cyclic permutations of these, plus the opposite signs.
+                    //We don't need the opposite sign because we are using double planes - two faces for the price of one. 
+                    vec3 v = normalize(vec3(0.0,1.0,PHI));
+                    vec3 w = normalize(vec3(0.0,1.0,-PHI));
+                       
+                    //The dodecahedron is dual to the icosahedron. The faces of one corespond to the vertices of the oyther.
+                    //So we can construct the dodecahedron by intersecting planes passing through the vertices of the icosohedran.
+                    float ds = doubleplane(p,d*v,v);
+                    //max == intesect objects
+                    ds = max(doubleplane(p,d*w,w),ds); 
+                
+                    ds = max(doubleplane(p,d*v.zxy,v.zxy),ds);
+                    ds = max(doubleplane(p,d*v.yzx,v.yzx),ds);
+                
+                
+                    ds = max(doubleplane(p,d*w.zxy,w.zxy),ds);
+                    ds = max(doubleplane(p,d*w.yzx,w.yzx),ds);
+                    
+                    mv.signedDistance = ds;
+                  
+                       
+                    return mv; 
+                }   
+                
+                
+                MapValue icosahedron(vec3 p,  float d, Material m) {
+                  
+                      MapValue mv;
+                      mv.material = m;
+                      float h=1.0/sqrt(3.0);
+                    
+                    
+                    //Same idea as above, using the vertices of the dodecahedron
+                    vec3 v1 = h* vec3(1.0,1.0,1.0);
+                    vec3 v2 = h* vec3(-1.0,1.0,1.0);
+                    vec3 v3 = h* vec3(-1.0,1.0,-1.0);
+                    vec3 v4 = h* vec3(1.0,1.0,-1.0);
+                   
+                    vec3 v5 = h* vec3(0.0,INV_PHI,PHI);
+                    vec3 v6 = h* vec3(0.0,INV_PHI,-PHI);
+                    
+                    float ds = doubleplane(p,d*v1,v1);
+                    //max == intesect objects
+                     ds = max(doubleplane(p,d*v2,v2),ds);
+                    ds = max(doubleplane(p,d*v3,v3),ds); 
+                    ds = max(doubleplane(p,d*v4,v4),ds);
+                    ds = max(doubleplane(p,d*v5,v5),ds); 
+                    ds = max(doubleplane(p,d*v6,v6),ds);
+                    
+                    //plus cyclic permutaions of v5 and v6:
+                    ds = max(doubleplane(p,d*v5.zxy,v5.zxy),ds); 
+                    ds = max(doubleplane(p,d*v5.yzx,v5.yzx),ds);
+                    ds = max(doubleplane(p,d*v6.zxy,v6.zxy),ds);
+                    ds = max(doubleplane(p,d*v6.yzx,v6.yzx),ds);
+                    
+                    mv.signedDistance = ds;
+                    
+                      return mv;
+                }   
+                
+                //////////////////////////////////////////////////////////////
+                
+                
+                void setMaterials() {
+                    float t  = iTime;
+                    float s = 0.4*(1.0+sin(t));
+                    vec3 specular = vec3(0.3); 
+                    float shininess = 16.0;
+                    blackMat = Material(LightColor(vec3(0.0,0.0,0.01),vec3(0.1,0.1,0.1)) ,35.0,0.75,1.0,1.0);
+                    whiteMat = Material(LightColor(vec3(1.0),vec3(1.0)) ,shininess ,0.75,1.0,1.0);
+                    blueMat = Material(LightColor(vec3(0.3,0.3,0.75),vec3(0.3,0.3,1.0)) ,shininess ,0.75,1.0,1.0);
+                    yellowMat = Material(LightColor(vec3(0.8,0.8,0.4),vec3(0.9,0.9,0.2)) ,shininess ,0.75,1.0,1.0);
+                }
+                
+                
+                vec3 orbit(float t){
+                    return vec3(sin(t),0.0,cos(t));
+                }
+                
+                /////////////////////Map the sceane/////////////////////////////////////////////
+                
+                
+                MapValue map(vec3 p){
+                   float t  = iTime;
+                   mat3 R = rotationMatrix(orbit(0.2*t),0.67*t);
+                   float r = 0.8; 
+                    
+                   MapValue objects = sphere(p,0.3,blackMat);
+                   
+                   // Add the five platonic solids
+                   objects = addObjects(objects,cube( R*(p + r*orbit(t)),0.25,whiteMat));
+                   objects = addObjects(objects,tetrahedron(R*(p + r*orbit(t+ TWO_PI*0.2)),0.25,whiteMat));
+                   objects = addObjects(objects,octahedron(R*(p + r*orbit(t+ TWO_PI*0.4)),0.35,whiteMat));
+                   objects = addObjects(objects,dodecahedron(R*(p + r*orbit(t+ TWO_PI*0.6)),0.25,whiteMat));
+                   objects = addObjects(objects,icosahedron(R*(p + r*orbit(t+ TWO_PI*0.8)),0.25,whiteMat));
+                   
+                   //add a floor and a cieling
+                   objects = addObjects(objects,xzPlane(p,-0.75,blueMat));
+                   objects = addObjects(objects,xzPlane(-p,-2.0,yellowMat));
+                    
+                   return objects;
+                }
+                
+                
+                ///////////////////////////Raytracing////////////////////////////////////////
+                
+                
+                vec3 calculateNormal(vec3 p) {
+                    float epsilon = 0.001;
+                    
+                    vec3 normal = vec3(
+                                       map(p +vec3(epsilon,0,0)).signedDistance - map(p - vec3(epsilon,0,0)).signedDistance,
+                                       map(p +vec3(0,epsilon,0)).signedDistance - map(p - vec3(0,epsilon,0)).signedDistance,
+                                       map(p +vec3(0,0,epsilon)).signedDistance - map(p - vec3(0,0,epsilon)).signedDistance
+                                       );
+                    
+                    return normalize(normal);
+                }
+                
+                Trace castRay(in Ray ray, float maxDistance){
+                    float dist = 0.01;
+                    float presicion = 0.001;
+                    vec3 p;
+                    MapValue mv;
+                    bool hit = false;
+                    for(int i=0; i<64; i++){
+                        p = rayPoint(ray,dist);
+                           mv = map(p);
+                         dist += 0.5*mv.signedDistance;
+                        if(mv.signedDistance < presicion)
+                        {
+                          hit = true; 
+                            break;
+                        } 
+                         if(dist>maxDistance) break;
+                       
+                    }
+                    return Trace(dist,p,p,ray,ray,mv.material,hit);
+                }
+                
+                Trace traceRay(in Ray ray, float maxDistance) {
+                    Trace trace = castRay(ray,maxDistance);
+                    trace.normal = calculateNormal(trace.p);
+                    trace.reflection = Ray(trace.p,reflect(ray.direction, trace.normal));
+                
+                    return trace;
+                }
+                
+                float castShadow(in Ray ray, float dist){
+                    Trace trace = castRay(ray,dist);
+                    float maxDist = min(1.0,dist);
+                    float result = trace.dist/maxDist;
+                   
+                    return clamp(result,0.0,1.0);
+                }
+                
+                Ray cameraRay(vec3 viewPoint, vec3 lookAtCenter, vec2 p , float d){ 
+                    vec3 v = normalize(lookAtCenter -viewPoint);
+                    
+                    vec3 n1 = cross(v,vec3(0.0,1.0,0.0));
+                    vec3 n2 = cross(n1,v);  
+                        
+                    vec3 lookAtPoint = lookAtCenter + d*(p.y*n2 + p.x*n1);
+                                                    
+                    Ray ray;
+                                    
+                    ray.origin = viewPoint;
+                       ray.direction =  normalize(lookAtPoint - viewPoint);
+                    
+                    return ray;
+                }
+                
+                vec3 diffuseLighting(in Trace trace, vec3 lightColor,vec3 lightDir){
+                    float lambertian = max(dot(lightDir,trace.normal), 0.0);
+                      return  lambertian * trace.material.color.diffuse * lightColor; 
+                }
+                
+                
+                
+                vec3 cookTorranceSpecularLighting(in Trace trace, vec3 lightColor,vec3 L){
+                    //https://en.wikipedia.org/wiki/Specular_highlight#Cook.E2.80.93Torrance_model
+                    //https://renderman.pixar.com/view/cook-torrance-shader
+                    
+                    
+                    vec3 V = -trace.ray.direction;
+                
+                    vec3 H = normalize(L + V);
+                    
+                    float NdotH = dot(trace.normal, H);
+                    float NdotV = dot(trace.normal, V);
+                    float VdotH = dot(V ,H );
+                    float NdotL = dot(trace.normal , L);
+                    
+                    float lambda  = 0.25;
+                    float F = pow(1.0 + NdotV, lambda);
+                    
+                    float G = min(1.0,min((2.0*NdotH*NdotV/VdotH), (2.0*NdotH*NdotL/VdotH)));
+                    
+                    
+                   // Beckmann distribution D
+                    float alpha = 5.0*acos(NdotH);
+                    float gaussConstant = 1.0;
+                    float D = gaussConstant*exp(-(alpha*alpha));
+                    
+                    
+                    float c = 1.0;
+                    float specular = c *(F*D*G)/(PI*NdotL*NdotV);
+                    
+                    
+                    return specular * trace.material.color.specular * lightColor;
+                }
+                
+                
+                
+                
+                vec3 pointLighting(in Trace trace, PointLight light){
+                    vec3 lightDir = light.position - trace.p;
+                    float d = length(lightDir);
+                      lightDir = normalize(lightDir);
+                   
+                      vec3 color =  diffuseLighting(trace, light.color.diffuse, lightDir);
+                
+                    color += cookTorranceSpecularLighting(trace, light.color.specular, lightDir);
+                
+                    float  attenuation = 1.0 / (1.0 +  0.1 * d * d);
+                    float shadow = castShadow(Ray(trace.p,lightDir),d);
+                    color *= attenuation*shadow;
+                    return  color;
+                }
+                
+                vec3 directionalLighting(Trace trace, DirectionalLight light){
+                
+                    vec3 color =  diffuseLighting(trace, light.color.diffuse, light.direction);
+                    
+                    color += cookTorranceSpecularLighting(trace, light.color.specular, light.direction);
+                    
+                    float shadow = castShadow(Ray(trace.p,light.direction),3.0);
+                    color *= shadow;
+                    return  color;
+                }
+                
+                
+                void setLights(){
+                      float  time = iTime;
+                    vec3 specular = vec3(1.0);
+                      light1 = PointLight(vec3(cos(1.3*time),1.0,sin(1.3*time)),LightColor( vec3(1.0),specular));
+                      light2 = PointLight(vec3(0.7*cos(1.6*time),1.1+ 0.35*sin(0.8*time),0.7*sin(1.6*time)),LightColor(vec3(1.0),specular)); 
+                } 
+                
+                
+                vec3 lighting(in Trace trace){
+                    vec3 color = vec3(0.01,0.01,0.2);//ambient color     
+                    color += pointLighting(trace, light1);
+                    color += pointLighting(trace, light2) ;
+                
+                    return color;
+                }
+                
+                float rayDistance(Ray r,vec3 p){
+                    vec3 v = r.origin - p;
+                    return length(v - dot(v,r.direction)*r.direction);
+                }
+                
+                vec3 render(vec2 p){
+                    vec3 viewpoint = vec3(-1.0,1.9,-2.3);
+                    
+                    vec3 lookAt = vec3(0.0,-0.15,0.0);
+                    
+                      Ray ray = cameraRay(viewpoint,lookAt,p,2.4);
+                    vec3 color = vec3(0.0);
+                    float frac = 1.0;
+                   
+                    float d = 0.0;
+                    float maxDistance = 7.0;
+                    for(int i = 0; i<2; i++) {
+                        Trace trace = traceRay(ray,maxDistance);
+                        
+                         if(i==0) d = trace.dist;
+                        maxDistance -= trace.dist;
+                        color += lighting(trace)*(1.0 - trace.material.mirror)*frac;
+                        if(!trace.hit) break;
+                        
+                        frac *= trace.material.mirror;
+                        if(frac < 0.1 || maxDistance<0.0) break;
+                        ray = trace.reflection;
+                    }
+                       
+                    
+                   
+                       return color;
+                }
+                
+                
+                
+                void mainImage( out vec4 fragColor, in vec2 fragCoord )
+                {
+                    vec2 uv = fragCoord.xy / iResolution.xy;
+                    vec2 p = (fragCoord - 0.5*iResolution.xy) / iResolution.y;
+                    
+                      setLights();
+                    setMaterials();
+                    
+                       vec3 colorLinear =  render(p);
+                    float screenGamma = 2.2;
+                    vec3 colorGammaCorrected = pow(colorLinear, vec3(1.0/screenGamma));
+                    fragColor = vec4(colorGammaCorrected,1.0);
+                }
+                
+                // This is the actual entry point that the GPU calls
+                void main() {
+                    // We pass gl_FragCoord to the function and receive the result in gl_FragColor
+                    mainImage(gl_FragColor, gl_FragCoord.xy);
+                }
+        
+            </script>
+        
+            <script>
+                const terminal = document.getElementById('terminal');
+                const registry = new Map();
+        
+                // --- CONSOLE INTERCEPTOR SYSTEM ---
+                
+                const nativeConsole = {
+                    log: console.log,
+                    warn: console.warn,
+                    error: console.error,
+                    info: console.info
+                };
+        
+                function renderToUI(key, message, level = 'log') {
+                    // Split multiline strings so every error/stack line gets its own row
+                    const lines = String(message).split('\n');
+        
+                    lines.forEach(line => {
+                        if (line.trim() === "") return;
+        
+                        if (key && registry.has(key)) {
+                            const element = registry.get(key);
+                            element.className = `log-entry ${level}`;
+                            element.querySelector('.content').textContent = line;
+                        } else {
+                            const entry = document.createElement('div');
+                            entry.className = `log-entry ${level}`;
+                            entry.innerHTML = `
+                                <span class="time">[${performance.now().toFixed(0)}ms]</span>
+                                <span class="content">${line}</span>
+                            `;
+                            terminal.appendChild(entry);
+                            if (key) registry.set(key, entry);
+                        }
+                    });
+                    terminal.scrollTop = terminal.scrollHeight;
+                }
+        
+                // Global Overrides
+                ['log', 'warn', 'error', 'info'].forEach(method => {
+                    console[method] = function(...args) {
+                        nativeConsole[method].apply(console, args); 
+                        const fullMessage = args.map(arg => 
+                            typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                        ).join(' ');
+                        renderToUI(null, fullMessage, method); 
+                    };
+                });
+        
+                console.update = (id, msg, lvl = 'update') => renderToUI(id, msg, lvl);
+        
+                window.addEventListener('error', (event) => {
+                    console.error(`JS Exception: ${event.message}\nLine: ${event.lineno}`);
+                });
+        
+                // --- WEBGL SHADER ENGINE ---
+                const canvas = document.getElementById('shaderCanvas');
+                const gl = canvas.getContext('webgl');
+        
+                function createShader(gl, type, source) {
+                    const shader = gl.createShader(type);
+                    gl.shaderSource(shader, source);
+                    gl.compileShader(shader);
+                    
+                    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                        const typeName = type === gl.VERTEX_SHADER ? 'Vertex' : 'Fragment';
+                        console.error(`GLSL Error (${typeName}):\n${gl.getShaderInfoLog(shader)}`);
+                        gl.deleteShader(shader);
+                        return null;
+                    }
+                    return shader;
+                }
+        
+                console.log("Initializing GPU Subsystem...");
+        
+                const vsSource = document.getElementById('vertexShader').text;
+                const fsSource = document.getElementById('fragmentShader').text;
+                
+                const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+                const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        
+                if (vertexShader && fragmentShader) {
+                    const program = gl.createProgram();
+                    gl.attachShader(program, vertexShader);
+                    gl.attachShader(program, fragmentShader);
+                    gl.linkProgram(program);
+                    
+                    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                        console.error('Linker Error:\n' + gl.getProgramInfoLog(program));
+                    } else {
+                        gl.useProgram(program);
+        
+                        const positionBuffer = gl.createBuffer();
+                        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        
+                        const positionLocation = gl.getAttribLocation(program, "position");
+                        gl.enableVertexAttribArray(positionLocation);
+                        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+        
+                        const timeLocation = gl.getUniformLocation(program, "iTime");
+                        const resLocation = gl.getUniformLocation(program, "iResolution");
+        
+                        let frameCount = 0;
+                        console.log("GPU Pipeline: Ready");
+        
+                        function render(time) {
+                            frameCount++;
+                            const seconds = time * 0.001;
+        
+                            gl.uniform1f(timeLocation, seconds);
+                            gl.uniform2f(resLocation, canvas.width, canvas.height);
+                            gl.drawArrays(gl.TRIANGLES, 0, 6);
+        
+                            console.update('gpu-status', `Status: ACTIVE | Res: ${canvas.width}x${canvas.height}`);
+                            console.update('frame-counter', `Frames: ${frameCount} | Time: ${seconds.toFixed(2)}s`);
+                            
+                            requestAnimationFrame(render);
+                        }
+                        requestAnimationFrame(render);
+                    }
+                } else {
+                    console.warn("Execution halted: Compile errors detected.");
+                }
+            </script>
+        </body>
+        </html>
+
+        
+</textarea>
+
+
+</div>
+
+
+<br>
+
+    
+<!--                                                                                           
+▄▄▄▄▄▄    ▄▄          ▄▄▄▄    ▄▄▄▄▄▄▄▄                                                   
+██▀▀▀▀█▄  ██         ██▀▀██   ▀▀▀██▀▀▀                                                   
+██    ██  ██        ██    ██     ██                                                      
+██████▀   ██        ██    ██     ██                                                      
+██        ██        ██    ██     ██                                                      
+██        ██▄▄▄▄▄▄   ██▄▄██      ██                                                      
+▀▀        ▀▀▀▀▀▀▀▀    ▀▀▀▀       ▀▀                                                      
+                                                                                         
+                                                                                         
+                                                                                         
+▄▄▄▄▄▄▄▄  ▄▄    ▄▄  ▄▄▄   ▄▄     ▄▄▄▄   ▄▄▄▄▄▄▄▄   ▄▄▄▄▄▄     ▄▄▄▄    ▄▄▄   ▄▄    ▄▄▄▄   
+██▀▀▀▀▀▀  ██    ██  ███   ██   ██▀▀▀▀█  ▀▀▀██▀▀▀   ▀▀██▀▀    ██▀▀██   ███   ██  ▄█▀▀▀▀█  
+██        ██    ██  ██▀█  ██  ██▀          ██        ██     ██    ██  ██▀█  ██  ██▄      
+███████   ██    ██  ██ ██ ██  ██           ██        ██     ██    ██  ██ ██ ██   ▀████▄  
+██        ██    ██  ██  █▄██  ██▄          ██        ██     ██    ██  ██  █▄██       ▀██ 
+██        ▀██▄▄██▀  ██   ███   ██▄▄▄▄█     ██      ▄▄██▄▄    ██▄▄██   ██   ███  █▄▄▄▄▄█▀ 
+▀▀          ▀▀▀▀    ▀▀   ▀▀▀     ▀▀▀▀      ▀▀      ▀▀▀▀▀▀     ▀▀▀▀    ▀▀   ▀▀▀   ▀▀▀▀▀   
+                                                                                         
+-->
+
+<hr>
+<hr>
+<h1 style="font-size: 40px;"id ="Axis Lines"><b> Plot Functions </b></h1>
+
+
+<img src="Img/LoopingSpline.gif"  style="display: block; margin: 0 auto; width: 50%;">
+
+
+ 
+<div style = "font-size: 21px">
+        <!-- style="width: 100%; height: 100px; font-family: monospace; border: none; background: #000000;"> -->
+
+<textarea readonly 
+
+        style="width: 100%; 
+        field-sizing: content; 
+        min-height: 1000px; 
+        font-family: monospace; 
+        border: none; 
+        background: #000000; 
+        resize: none;">
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>SDF Uberprism - Ported</title>
+            <style>
+                /* Styles preserved from SDFuberprismPage.html */
+                body { 
+                    margin: 0; 
+                    display: flex; 
+                    justify-content: center; 
+                    align-items: center; 
+                    height: 100vh; 
+                    background: #111; 
+                }
+                canvas { 
+                    width: 720px; 
+                    height: 360px; 
+                    background: #000;
+                    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+                }
+            </style>
+        </head>
+        <body>
+        
+            <canvas id="glCanvas"></canvas>
+        
+            <script id="vs" type="x-shader/x-vertex">
+                #version 300 es
+                in vec4 a_position;
+                void main() {
+                    gl_Position = a_position;
+                }
+            </script>
+        
+            <script id="fs" type="x-shader/x-fragment">
+                #version 300 es
+                precision highp float;
+        
+                uniform float iTime;
+                uniform vec2 iResolution;
+                uniform vec4 iMouse;
+                out vec4 outColor;
+        
+        
+        
+        
+        
+        // Author : SÃ©bastien BÃ©rubÃ©
+        // Created : Oct 2014
+        // Modified : Jan 2016
+        //
+        // A quick & simple spline implementation to use in ShaderToy.
+        // The spline end folds on the start, making a cyclic path.
+        // Computation is reasonably cheap (<.5 ms to solve a value at time=t on my old laptop).
+        // The distance field, however, is more expensive to compute (iterative process).
+        //
+        // Useful for object property animation (camera path, speed, position, size, color, roughness, etc).
+        // The distance field itself is not the point here, albeit a nice way to visualize the resulting spline.
+        //
+        // Note 1 : There is no support for random array index access (only textures/resources), therefore the function
+        // "PointArray()" was coded.
+        //
+        // Note 2 : Works with float, vec2, vec3, vec4. Just replace the type. Packaging multiple properties to animate into
+        //          a vec4 is most probably more efficient than calling the vec2 function twice with different control points.
+        //
+        // License : Creative Commons Non-commercial (NC) license
+        //
+        const int POINT_COUNT = 8;
+        struct CtrlPts
+        {
+            vec2 p[POINT_COUNT];
+        };
+        vec2 PointArray(int i, CtrlPts ctrlPts)
+        {
+            if(i==0 || i==POINT_COUNT  ) return ctrlPts.p[0];
+            if(i==1 || i==POINT_COUNT+1) return ctrlPts.p[1];
+            if(i==2 || i==POINT_COUNT+2) return ctrlPts.p[2];
+            if(i==3) return ctrlPts.p[3];
+            if(i==4) return ctrlPts.p[4];
+            if(i==5) return ctrlPts.p[5];
+            if(i==6) return ctrlPts.p[6];
+            if(i==7) return ctrlPts.p[7];
+            return vec2(0);
+        }
+        
+        vec2 catmullRom(float fTime, CtrlPts ctrlPts)
+        {
+            float t = fTime;
+            const float n = float(POINT_COUNT);
+            
+            int idxOffset = int(t*n);
+            vec2 p1 = PointArray(idxOffset,ctrlPts);
+            vec2 p2 = PointArray(idxOffset+1,ctrlPts);
+            vec2 p3 = PointArray(idxOffset+2,ctrlPts);
+            vec2 p4 = PointArray(idxOffset+3,ctrlPts);
+            
+            //For some reason, fract(t*n) returns garbage on my machine with small values of t.
+            //return fract(n*t);
+            //Using this below yields the same results, minus the glitches.
+            t *= n;
+            t = (t-float(int(t)));
+            
+            //A classic catmull-rom
+            //e.g.
+            //http://steve.hollasch.net/cgindex/curves/catmull-rom.html
+            //http://www.lighthouse3d.com/tutorials/maths/catmull-rom-spline/
+            vec2 val = 0.5 * ((-p1 + 3.*p2 -3.*p3 + p4)*t*t*t
+                       + (2.*p1 -5.*p2 + 4.*p3 - p4)*t*t
+                       + (-p1+p3)*t
+                       + 2.*p2);
+            return val;
+        }
+        
+        float distanceToLineSeg(vec2 p, vec2 a, vec2 b)
+        {
+            //e = capped [0,1] orthogonal projection of ap on ab
+            //       p
+            //      /
+            //     /
+            //    a--e-------b
+            vec2 ap = p-a;
+            vec2 ab = b-a;
+            vec2 e = a+clamp(dot(ap,ab)/dot(ab,ab),0.0,1.0)*ab;
+            return length(p-e);
+        }
+        
+        vec2 debugDistanceField(vec2 uv, CtrlPts ctrlPts)
+        {
+            //This is just to illustrate the resulting spline. A Spline distance field should not be computed this way.
+            //If the real intent was to show a distance field, something like this perhaps should be used:
+            //https://www.shadertoy.com/view/XsX3zf
+            const float MAX_DIST = 10000.0;
+            float bestX = 0.0;
+            
+            //Primary (rough) estimate : decent results with 2 lines per control point (faint blue lines)
+            const int iter = POINT_COUNT*2+1;
+            //const int iter = POINT_COUNT*1+1; //<-Faster
+            //const int iter = POINT_COUNT*3+1; //<-Nicer
+            float primarySegLength = 1.0/float(iter-1);
+            vec2 pA = catmullRom(0., ctrlPts);
+            float minRoughDist = MAX_DIST;
+            float x = 0.0;
+            for(int i=0; i < iter; ++i)
+            {
+                vec2 pB = catmullRom(x, ctrlPts);
+                
+                float d = distanceToLineSeg(uv, pA, pB);
+                pA = pB;
+                if(d<minRoughDist)
+                {
+                    bestX = x;
+                    minRoughDist = d;
+                }
+                 
+                x += primarySegLength;
+                x = min(x,0.99999); //<1 To prevent artifacts at the end.
+            }
+            
+            //Secondary (smooth) estimate : refine (red curve)
+            const int iter2 = 14;
+            x = max(bestX-1.25*primarySegLength,0.0); //Starting 25% back on previous seg (50% overlap total)
+            float minDist = MAX_DIST;
+            pA = catmullRom(x, ctrlPts);
+            for(int i=0; i < iter2; ++i)
+            {
+                vec2 pB = catmullRom(x, ctrlPts);
+                float d = distanceToLineSeg(uv, pA, pB);
+                pA = pB;
+                
+                if(d<minDist)
+                {
+                    bestX = x;
+                    minDist = d;
+                }
+                 
+                //Covering 1.5x primarySegLength (50% overlap with prev, next seg)
+                x += 1.5/float(iter2-1)*primarySegLength;
+                x = min(x,0.99999); //<1 To prevent artifacts at the end.
+            }
+            
+            
+            return vec2(minDist,minRoughDist);
+        }
+        
+        //Recenters and scales in the [0-1] range.
+        vec2 getUV(vec2 px)
+        {
+            vec2 uv = px / iResolution.xx;
+            return uv;
+        }
+        
+        void main()
+        {
+            CtrlPts ctrlPts;
+            ctrlPts.p[0] = vec2(0.10,0.25);
+            ctrlPts.p[1] = vec2(0.2,0.1);
+            ctrlPts.p[2] = vec2(0.6,0.35);
+            ctrlPts.p[3] = vec2(0.4,0.1);
+            ctrlPts.p[4] = vec2(0.8,0.35);
+            ctrlPts.p[5] = vec2(0.6,0.55);
+            ctrlPts.p[6] = vec2(0.5,0.45);
+            ctrlPts.p[7] = vec2(0.3,0.49);
+            
+            if(iMouse.z > 0.1)
+                ctrlPts.p[2] = getUV(iMouse.xy);
+            vec2 uv = getUV(gl_FragCoord.xy);
+            
+            float fTime = iTime*0.15;
+            vec2 pA = catmullRom(fract(fTime), ctrlPts);
+            vec2 pB = catmullRom(fract(fTime+0.02), ctrlPts);
+            
+            //Compute Distance field
+            vec2 dSeg = debugDistanceField(uv, ctrlPts);
+            
+            //Draw distance field background
+            vec3 c = vec3(dSeg.x*7.0+smoothstep(0.20,0.3,abs(fract(dSeg.x*20.0)-0.5)));
+            
+            //Draw the spline
+            c = mix(vec3(0,0.8,0.9),c,smoothstep(-0.005,0.0035,dSeg.y));
+            c = mix(vec3(1,0  ,0.0),c,smoothstep(0.0,0.0025,dSeg.x));
+            
+            //Draw each control point
+            float minDistP = 10000.0;
+            for(int i=0; i < POINT_COUNT; ++i)
+            {
+                vec2 ctrl_pt = PointArray(i,ctrlPts);
+                minDistP = min(length(uv-ctrl_pt),minDistP);
+            }
+            c = mix(vec3(0,0,1),c,smoothstep(0.008,0.011,minDistP));
+            
+            //Draw moving points
+            c = mix(vec3(0,0.7,0),c,smoothstep(0.008,0.011,length(uv-pA)));
+            c = mix(vec3(0,0.7,0),c,smoothstep(0.008,0.011,length(uv-pB)));
+            c = mix(vec3(1,1,1),c,smoothstep(0.004,0.006,length(uv-pB)));
+            
+            
+            outColor = vec4( c, 1.0 );
+            
+        }
+        
+        
+        
+        
+            </script>
+        
+            <script>
+                const canvas = document.querySelector("#glCanvas");
+                const gl = canvas.getContext("webgl2");
+        
+                // Maintain specific canvas dimensions from source
+                canvas.width = 720;
+                canvas.height = 360;
+        
+                function createShader(gl, type, source) {
+                    const shader = gl.createShader(type);
+                    gl.shaderSource(shader, source);
+                    gl.compileShader(shader);
+                    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                        console.error(gl.getShaderInfoLog(shader));
+                        gl.deleteShader(shader);
+                        return null;
+                    }
+                    return shader;
+                }
+        
+                const vsSource = document.querySelector("#vs").text.trim();
+                const fsSource = document.querySelector("#fs").text.trim();
+                const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+                const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        
+                const program = gl.createProgram();
+                gl.attachShader(program, vertexShader);
+                gl.attachShader(program, fragmentShader);
+                gl.linkProgram(program);
+        
+                const positions = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+                const positionBuffer = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+        
+                const positionLoc = gl.getAttribLocation(program, "a_position");
+                const timeLoc = gl.getUniformLocation(program, "iTime");
+                const resLoc = gl.getUniformLocation(program, "iResolution");
+                const mouseLoc = gl.getUniformLocation(program, "iMouse");
+        
+                let mouseX = 0, mouseY = 0, mousePressed = 0;
+                canvas.addEventListener('mousemove', e => {
+                    const rect = canvas.getBoundingClientRect();
+                    mouseX = e.clientX - rect.left;
+                    mouseY = rect.height - (e.clientY - rect.top);
+                });
+                canvas.addEventListener('mousedown', () => mousePressed = 1);
+                canvas.addEventListener('mouseup', () => mousePressed = 0);
+        
+                function render(time) {
+                    time *= 0.001; // Convert to seconds
+                    gl.viewport(0, 0, canvas.width, canvas.height);
+                    gl.useProgram(program);
+                    
+                    gl.enableVertexAttribArray(positionLoc);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                    gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+                    
+                    gl.uniform1f(timeLoc, time);
+                    gl.uniform2f(resLoc, canvas.width, canvas.height);
+                    gl.uniform4f(mouseLoc, mouseX, mouseY, mousePressed, 0);
+        
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                    requestAnimationFrame(render);
+                }
+                requestAnimationFrame(render);
+            </script>
+        </body>
+        </html>
+
+
+
+</textarea>
+
+
+</div>
+
+
+
+    
+<!--                                                                                           
+▄▄▄▄▄▄    ▄▄          ▄▄▄▄    ▄▄▄▄▄▄▄▄                                                   
+██▀▀▀▀█▄  ██         ██▀▀██   ▀▀▀██▀▀▀                                                   
+██    ██  ██        ██    ██     ██                                                      
+██████▀   ██        ██    ██     ██                                                      
+██        ██        ██    ██     ██                                                      
+██        ██▄▄▄▄▄▄   ██▄▄██      ██                                                      
+▀▀        ▀▀▀▀▀▀▀▀    ▀▀▀▀       ▀▀                                                      
+                                                                                         
+                                                                                         
+                                                                                         
+▄▄▄▄▄▄▄▄  ▄▄    ▄▄  ▄▄▄   ▄▄     ▄▄▄▄   ▄▄▄▄▄▄▄▄   ▄▄▄▄▄▄     ▄▄▄▄    ▄▄▄   ▄▄    ▄▄▄▄   
+██▀▀▀▀▀▀  ██    ██  ███   ██   ██▀▀▀▀█  ▀▀▀██▀▀▀   ▀▀██▀▀    ██▀▀██   ███   ██  ▄█▀▀▀▀█  
+██        ██    ██  ██▀█  ██  ██▀          ██        ██     ██    ██  ██▀█  ██  ██▄      
+███████   ██    ██  ██ ██ ██  ██           ██        ██     ██    ██  ██ ██ ██   ▀████▄  
+██        ██    ██  ██  █▄██  ██▄          ██        ██     ██    ██  ██  █▄██       ▀██ 
+██        ▀██▄▄██▀  ██   ███   ██▄▄▄▄█     ██      ▄▄██▄▄    ██▄▄██   ██   ███  █▄▄▄▄▄█▀ 
+▀▀          ▀▀▀▀    ▀▀   ▀▀▀     ▀▀▀▀      ▀▀      ▀▀▀▀▀▀     ▀▀▀▀    ▀▀   ▀▀▀   ▀▀▀▀▀   
+                                                                                         
+-->
+
+<hr>
+<hr>
+<h1 style="font-size: 40px;"id ="Axis Lines"><b> Plot Functions </b></h1>
+
+
+<img src="Img/SignedDistanceToPolySpline.gif"  style="display: block; margin: 0 auto; width: 50%;">
+
+
+
+    
+<!--                                                                                           
+▄▄▄▄▄▄    ▄▄          ▄▄▄▄    ▄▄▄▄▄▄▄▄                                                   
+██▀▀▀▀█▄  ██         ██▀▀██   ▀▀▀██▀▀▀                                                   
+██    ██  ██        ██    ██     ██                                                      
+██████▀   ██        ██    ██     ██                                                      
+██        ██        ██    ██     ██                                                      
+██        ██▄▄▄▄▄▄   ██▄▄██      ██                                                      
+▀▀        ▀▀▀▀▀▀▀▀    ▀▀▀▀       ▀▀                                                      
+                                                                                         
+                                                                                         
+                                                                                         
+▄▄▄▄▄▄▄▄  ▄▄    ▄▄  ▄▄▄   ▄▄     ▄▄▄▄   ▄▄▄▄▄▄▄▄   ▄▄▄▄▄▄     ▄▄▄▄    ▄▄▄   ▄▄    ▄▄▄▄   
+██▀▀▀▀▀▀  ██    ██  ███   ██   ██▀▀▀▀█  ▀▀▀██▀▀▀   ▀▀██▀▀    ██▀▀██   ███   ██  ▄█▀▀▀▀█  
+██        ██    ██  ██▀█  ██  ██▀          ██        ██     ██    ██  ██▀█  ██  ██▄      
+███████   ██    ██  ██ ██ ██  ██           ██        ██     ██    ██  ██ ██ ██   ▀████▄  
+██        ██    ██  ██  █▄██  ██▄          ██        ██     ██    ██  ██  █▄██       ▀██ 
+██        ▀██▄▄██▀  ██   ███   ██▄▄▄▄█     ██      ▄▄██▄▄    ██▄▄██   ██   ███  █▄▄▄▄▄█▀ 
+▀▀          ▀▀▀▀    ▀▀   ▀▀▀     ▀▀▀▀      ▀▀      ▀▀▀▀▀▀     ▀▀▀▀    ▀▀   ▀▀▀   ▀▀▀▀▀   
+                                                                                         
+-->
+
+<hr>
+<hr>
+<h1 style="font-size: 40px;"id ="Axis Lines"><b> Plot Functions </b></h1>
+
+<img src="Img/PlatonicSolids.gif"  style="display: block; margin: 0 auto; width: 50%;">
+
+
+
+
+
+<hr>
+<h1 style="font-size: 30px;"><b> End </b></h1>
+<hr>
+
+    
+
+<!-- 
+_______  _        ______     _  _  _ 
+(  ____ \( (    /|(  __  \   ( )( )( )
+| (    \/|  \  ( || (  \  )  | || || |
+| (__    |   \ | || |   ) |  | || || |
+|  __)   | (\ \) || |   | |  | || || |
+| (      | | \   || |   ) |  (_)(_)(_)
+| (____/\| )  \  || (__/  )   _  _  _ 
+(_______/|/    )_)(______/   (_)(_)(_)
+
+-->
+
+
+<br>
+<br>
+
+<a href="https://andreality1.github.io/Mathematics-Code_INDEX/">
+    <h1 style="font-size: 40px; color: #03B5BE; text-decoration: underline;">
+    <b>
+            Mathematics-Code_INDEX
+    </b>
+    </h1>
+</a>
+
+
+</div>
+
+<br>
+<br>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+    </script>
+
+	
+        <!-- <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script> -->
+        <!-- <script>window.jQuery </script> -->
+        <!-- <script src="script.js"></script> -->
+
+
+    </body>
+</html>
+
